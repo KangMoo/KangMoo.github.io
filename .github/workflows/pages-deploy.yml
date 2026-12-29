@@ -46,9 +46,13 @@ jobs:
           bundler-cache: true
 
       - name: Build site
-        run: bundle exec jekyll b -d "_site${{ steps.pages.outputs.base_path }}"
+        run: bundle exec jekyll b -d _site/blog
         env:
           JEKYLL_ENV: "production"
+
+      # 예전 주소 안내와 서비스 워커 해제를 위한 루트 파일
+      - name: Build root redirects
+        run: ruby tools/build-root.rb _site /blog
 
       - name: Test site
         run: |
@@ -59,7 +63,7 @@ jobs:
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "_site${{ steps.pages.outputs.base_path }}"
+          path: _site
 
   deploy:
     environment:
